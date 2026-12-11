@@ -25,7 +25,7 @@ Use a short, specific title, such as `Crash when loading a texture on Windows` a
 
 ## PR Template
 
-Issue: #<issue-number>
+`Issue: #<issue-number>`
 
 Example:
 Issue: #62
