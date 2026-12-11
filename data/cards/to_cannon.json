@@ -1,0 +1,3 @@
+{ "id": "to_cannon", "name": "Retrain: Cannon", "author": "The Last Hand team", "weight": 2,
+  "description": "Turn one tower into a Cannon (keeps its level).",
+  "effects": [ { "type": "change_tower", "target": "any", "to": "cannon" } ] }

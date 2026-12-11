@@ -1,0 +1,3 @@
+{ "id": "merge_basic", "name": "Merge", "author": "The Last Hand team", "weight": 3,
+  "description": "Merge two equal towers. 30% chance of +10% damage on top.",
+  "effects": [ { "type": "merge", "target": "any", "bonus_chance": 0.3, "bonus_stat": "damage", "bonus_value": 1.1 } ] }

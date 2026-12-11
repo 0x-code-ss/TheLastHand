@@ -1,0 +1,10 @@
+{
+  "id": "grunt",
+  "name": "Grunt",
+  "author": "The Last Hand team",
+  "speed": 60,
+  "hp": 10,
+  "coins": 1,
+  "radius": 10,
+  "color": [178, 34, 34]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "siege", "author": "The Last Hand team",
+  "waves": [
+    { "groups": [ { "enemy": "swarmling", "count": 20, "interval": 0.35 } ] },
+    { "groups": [ { "enemy": "grunt", "count": 10, "interval": 0.8 },
+                  { "enemy": "knight", "count": 4, "interval": 2.0, "delay": 3 } ] },
+    { "groups": [ { "enemy": "imp", "count": 8, "interval": 0.9 },
+                  { "enemy": "frostling", "count": 8, "interval": 0.9, "delay": 1 },
+                  { "enemy": "runner", "count": 8, "interval": 0.8, "delay": 5 } ] },
+    { "groups": [ { "enemy": "brute", "count": 6, "interval": 2.0 },
+                  { "enemy": "knight", "count": 6, "interval": 1.6, "delay": 2 },
+                  { "enemy": "swarmling", "count": 20, "interval": 0.3, "delay": 8 } ] },
+    { "groups": [ { "enemy": "titan", "count": 1, "interval": 1.0 },
+                  { "enemy": "knight", "count": 6, "interval": 2.0, "delay": 4 },
+                  { "enemy": "brute", "count": 4, "interval": 2.5, "delay": 6 },
+                  { "enemy": "swarmling", "count": 20, "interval": 0.3, "delay": 12 } ] }
+  ]
+}

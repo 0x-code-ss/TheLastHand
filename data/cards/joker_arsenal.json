@@ -1,0 +1,4 @@
+{ "id": "joker_arsenal", "name": "Arsenal", "author": "The Last Hand team", "pool": "level_end", "weight": 1,
+  "description": "Archers and cannons deal 30% more damage.",
+  "effects": [ { "type": "buff", "target": "archer", "stat": "damage", "value": 1.3 },
+               { "type": "buff", "target": "cannon", "stat": "damage", "value": 1.3 } ] }

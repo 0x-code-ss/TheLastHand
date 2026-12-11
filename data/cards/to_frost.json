@@ -1,0 +1,3 @@
+{ "id": "to_frost", "name": "Retrain: Frost", "author": "The Last Hand team", "weight": 2,
+  "description": "Turn one tower into a Frost (keeps its level).",
+  "effects": [ { "type": "change_tower", "target": "any", "to": "frost" } ] }

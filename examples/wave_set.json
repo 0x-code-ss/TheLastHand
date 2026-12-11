@@ -1,0 +1,16 @@
+{
+  "_help": [
+    "Copy to data/waves/<id>.json. A level uses it with \"waves\": \"<id>\". The game plays up to 5 waves per level for now.",
+    "A wave is a list of groups that run at the same time.",
+    "group: enemy = enemy id, count 1-200, interval 0.1-10 seconds between spawns, delay 0-60 seconds after the wave starts."
+  ],
+  "id": "example_waves",
+  "author": "your-github-name",
+  "waves": [
+    { "groups": [ { "enemy": "grunt", "count": 6, "interval": 1.2 } ] },
+    { "groups": [ { "enemy": "grunt", "count": 8, "interval": 1.0 },
+                  { "enemy": "runner", "count": 3, "interval": 1.5, "delay": 6 } ] },
+    { "groups": [ { "enemy": "knight", "count": 4, "interval": 2.0 },
+                  { "enemy": "swarmling", "count": 12, "interval": 0.4, "delay": 3 } ] }
+  ]
+}

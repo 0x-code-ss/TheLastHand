@@ -1,0 +1,19 @@
+{
+  "id": "canyon",
+  "name": "Winding Canyon",
+  "author": "The Last Hand team",
+  "background": [150, 110, 70],
+  "path": [[0, 80], [820, 80], [820, 200], [140, 200], [140, 320], [820, 320], [820, 440], [960, 440]],
+  "slots": [
+    { "pos": [300, 140], "tower": "archer" },
+    { "pos": [500, 140], "tower": "frost" },
+    { "pos": [700, 140], "tower": "archer" },
+    { "pos": [300, 260], "tower": "cannon" },
+    { "pos": [500, 260], "tower": "archer" },
+    { "pos": [700, 260], "tower": "cannon" },
+    { "pos": [300, 400], "tower": "frost" },
+    { "pos": [500, 400], "tower": "archer" }
+  ],
+  "start_lives": 8,
+  "waves": "armored"
+}

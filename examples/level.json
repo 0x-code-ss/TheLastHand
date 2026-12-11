@@ -1,0 +1,25 @@
+{
+  "_help": [
+    "Copy to data/levels/<id>.json (or data/levels/community/). Test with: ./build/the_last_hand --preview <id>",
+    "The window is 960 x 540 pixels. Enemies spawn at the FIRST path point and walk the path in order.",
+    "path: 2-50 points inside the window; it must not cross itself.",
+    "slots: 4-20 fixed tower points, each at least 40 px from the path and from each other.",
+    "Each slot names the tower that stands there when the level starts.",
+    "start_lives 1-99.  waves: id of a wave set in data/waves."
+  ],
+  "id": "example_level",
+  "name": "Example Level",
+  "author": "your-github-name",
+  "background": [47, 107, 58],
+  "path": [[0, 120], [300, 120], [300, 400], [640, 400], [640, 200], [960, 200]],
+  "slots": [
+    { "pos": [150, 60],  "tower": "archer" },
+    { "pos": [240, 190], "tower": "archer" },
+    { "pos": [360, 340], "tower": "cannon" },
+    { "pos": [580, 340], "tower": "frost" },
+    { "pos": [700, 260], "tower": "archer" },
+    { "pos": [840, 280], "tower": "cannon" }
+  ],
+  "start_lives": 10,
+  "waves": "default"
+}

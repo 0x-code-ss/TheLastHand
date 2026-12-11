@@ -1,0 +1,10 @@
+{
+  "id": "runner",
+  "name": "Runner",
+  "author": "The Last Hand team",
+  "speed": 110,
+  "hp": 6,
+  "coins": 1,
+  "radius": 8,
+  "color": [230, 160, 40]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "keen_eyes",
+  "name": "Keen Eyes",
+  "description": "All towers gain 15% range.",
+  "author": "The Last Hand team",
+  "weight": 1,
+  "effects": [ { "type": "buff", "target": "all", "stat": "range", "value": 1.15 } ]
+}

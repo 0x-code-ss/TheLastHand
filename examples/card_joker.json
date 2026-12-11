@@ -1,0 +1,19 @@
+{
+  "_help": [
+    "A joker is a card in the \"level_end\" pool: chosen after a level, lasts for the rest of the run.",
+    "coin_mult: multiplies the coins earned per kill (0.1-5). Several effects on one card are fine,",
+    "so a joker can trade one stat for another (the second effect below makes towers shoot slower).",
+    "You can hold 5 jokers. The same joker may be offered again, but a second copy does nothing."
+  ],
+  "id": "joker_glass_cannon",
+  "name": "Glass Cannon",
+  "author": "your-github-name",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "All towers deal 50% more damage but shoot 20% slower. Enemies drop 20% more coins.",
+  "effects": [
+    { "type": "buff", "target": "all", "stat": "damage", "value": 1.5 },
+    { "type": "buff", "target": "all", "stat": "fire_rate", "value": 0.8 },
+    { "type": "coin_mult", "value": 1.2 }
+  ]
+}

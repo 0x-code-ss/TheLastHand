@@ -1,0 +1,13 @@
+{
+  "id": "archer",
+  "name": "Archer",
+  "author": "The Last Hand team",
+  "damage_type": "physical",
+  "color": [60, 120, 200],
+  "projectile_speed": 500,
+  "levels": [
+    { "damage": 3, "range": 120, "fire_rate": 1.5 },
+    { "damage": 5, "range": 130, "fire_rate": 1.8 },
+    { "damage": 8, "range": 140, "fire_rate": 2.2 }
+  ]
+}

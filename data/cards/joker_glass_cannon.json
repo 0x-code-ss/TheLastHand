@@ -1,0 +1,4 @@
+{ "id": "joker_glass_cannon", "name": "Glass Cannon", "author": "The Last Hand team", "pool": "level_end", "weight": 2,
+  "description": "All towers deal 50% more damage but shoot 20% slower.",
+  "effects": [ { "type": "buff", "target": "all", "stat": "damage", "value": 1.5 },
+               { "type": "buff", "target": "all", "stat": "fire_rate", "value": 0.8 } ] }

@@ -1,0 +1,10 @@
+{
+  "_help": [
+    "A kind of damage. Copy to data/damage_types/<id>.json. Towers deal one kind, enemies may resist it.",
+    "id: 1-32 characters, only a-z 0-9 _ -, unique.  color: [r, g, b], 0-255."
+  ],
+  "id": "poison",
+  "name": "Poison",
+  "author": "your-github-name",
+  "color": [120, 200, 60]
+}

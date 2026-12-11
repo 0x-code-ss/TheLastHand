@@ -1,0 +1,3 @@
+{ "id": "drill_any", "name": "Drill", "author": "The Last Hand team", "weight": 2,
+  "description": "Raise any tower by one level.",
+  "effects": [ { "type": "level_up", "target": "any" } ] }

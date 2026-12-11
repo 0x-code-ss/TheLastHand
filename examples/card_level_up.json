@@ -1,0 +1,12 @@
+{
+  "_help": [
+    "level_up: the player picks one tower of type `target` (a tower id, or \"any\") and it gains one level (max 3)."
+  ],
+  "id": "train_cannon",
+  "name": "Train Cannon",
+  "author": "your-github-name",
+  "pool": "wave",
+  "weight": 3,
+  "description": "Raise one cannon by a level.",
+  "effects": [ { "type": "level_up", "target": "cannon" } ]
+}

@@ -1,0 +1,12 @@
+{
+  "_help": [
+    "change_tower: the player picks one tower of type `target` (tower id or \"any\") and it becomes tower type `to`. It keeps its level."
+  ],
+  "id": "to_frost",
+  "name": "Retrain: Frost",
+  "author": "your-github-name",
+  "pool": "wave",
+  "weight": 2,
+  "description": "Turn one tower into a Frost tower (keeps its level).",
+  "effects": [ { "type": "change_tower", "target": "any", "to": "frost" } ]
+}

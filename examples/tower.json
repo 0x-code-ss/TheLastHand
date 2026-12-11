@@ -1,0 +1,21 @@
+{
+  "_help": [
+    "Copy to data/towers/<id>.json. Exactly 3 levels.",
+    "damage_type: an id from data/damage_types (default physical).",
+    "Per level: damage (above 0, up to 1000), range 20-600 pixels, fire_rate 0.1-20 shots per second.",
+    "Optional per level: splash_radius 0-200 (0 = one target), slow_factor 0-0.9 (0.4 = 40% slower),",
+    "slow_duration 0-10 seconds (needed when slow_factor is above 0).",
+    "projectile_speed 0-2000 is accepted but unused until someone builds projectiles."
+  ],
+  "id": "mortar",
+  "name": "Mortar",
+  "author": "your-github-name",
+  "damage_type": "fire",
+  "color": [150, 90, 40],
+  "projectile_speed": 250,
+  "levels": [
+    { "damage": 8,  "range": 160, "fire_rate": 0.4, "splash_radius": 45 },
+    { "damage": 13, "range": 175, "fire_rate": 0.45, "splash_radius": 55 },
+    { "damage": 20, "range": 190, "fire_rate": 0.5, "splash_radius": 65 }
+  ]
+}

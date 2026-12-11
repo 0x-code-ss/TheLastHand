@@ -1,0 +1,12 @@
+{
+  "_help": [
+    "Copy to data/runs/<id>.json. A run is an ordered list of levels played back to back (1-20).",
+    "Towers, cards, jokers and coins carry over from level to level.",
+    "offer_count 1-5: how many cards are offered after each wave and after each level."
+  ],
+  "id": "example_run",
+  "name": "Example Run",
+  "author": "your-github-name",
+  "levels": ["meadow", "canyon", "ridge"],
+  "offer_count": 3
+}

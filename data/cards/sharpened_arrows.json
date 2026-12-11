@@ -1,0 +1,8 @@
+{
+  "id": "sharpened_arrows",
+  "name": "Sharpened Arrows",
+  "description": "Archers deal 25% more damage.",
+  "author": "The Last Hand team",
+  "weight": 2,
+  "effects": [ { "type": "buff", "target": "archer", "stat": "damage", "value": 1.25 } ]
+}

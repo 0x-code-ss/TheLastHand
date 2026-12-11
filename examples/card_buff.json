@@ -1,0 +1,14 @@
+{
+  "_help": [
+    "Copy cards to data/cards/<id>.json.  pool: \"wave\" (after each wave, default) or \"level_end\" (after each level).",
+    "weight 1-10: how often it is drawn.  1-4 effects, applied in order.",
+    "buff: target = a tower id or \"all\";  stat = damage | range | fire_rate;  value 0.1-5 (1.25 = +25%, 0.8 = -20%)."
+  ],
+  "id": "sharper_arrows",
+  "name": "Sharper Arrows",
+  "author": "your-github-name",
+  "pool": "wave",
+  "weight": 2,
+  "description": "Archers deal 25% more damage.",
+  "effects": [ { "type": "buff", "target": "archer", "stat": "damage", "value": 1.25 } ]
+}

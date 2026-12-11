@@ -1,0 +1,5 @@
+{
+  "id": "knight", "name": "Knight", "author": "The Last Hand team",
+  "speed": 45, "hp": 30, "armor": 2, "coins": 3, "radius": 12,
+  "color": [120, 130, 150]
+}

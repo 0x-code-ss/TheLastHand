@@ -1,0 +1,3 @@
+{ "id": "quick_hands", "name": "Quick Hands", "author": "The Last Hand team", "weight": 2,
+  "description": "Archers shoot 20% faster.",
+  "effects": [ { "type": "buff", "target": "archer", "stat": "fire_rate", "value": 1.2 } ] }

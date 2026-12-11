@@ -1,0 +1,3 @@
+{ "id": "eagle_eye", "name": "Eagle Eye", "author": "The Last Hand team", "weight": 2,
+  "description": "Archers get 25% more range.",
+  "effects": [ { "type": "buff", "target": "archer", "stat": "range", "value": 1.25 } ] }

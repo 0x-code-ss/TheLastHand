@@ -1,0 +1,17 @@
+{
+  "id": "meadow",
+  "name": "Sunny Meadow",
+  "author": "The Last Hand team",
+  "background": [47, 107, 58],
+  "path": [[0, 120], [300, 120], [300, 400], [640, 400], [640, 200], [960, 200]],
+  "slots": [
+    { "pos": [150, 60],  "tower": "archer" },
+    { "pos": [240, 190], "tower": "archer" },
+    { "pos": [360, 340], "tower": "cannon" },
+    { "pos": [580, 340], "tower": "frost" },
+    { "pos": [700, 260], "tower": "archer" },
+    { "pos": [840, 280], "tower": "cannon" }
+  ],
+  "start_lives": 12,
+  "waves": "default"
+}

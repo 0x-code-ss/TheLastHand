@@ -1,0 +1,17 @@
+{
+  "id": "armored", "author": "The Last Hand team",
+  "waves": [
+    { "groups": [ { "enemy": "knight", "count": 4, "interval": 1.8 },
+                  { "enemy": "grunt", "count": 6, "interval": 1.0, "delay": 3 } ] },
+    { "groups": [ { "enemy": "imp", "count": 6, "interval": 1.2 },
+                  { "enemy": "frostling", "count": 6, "interval": 1.2, "delay": 2 } ] },
+    { "groups": [ { "enemy": "knight", "count": 6, "interval": 1.5 },
+                  { "enemy": "swarmling", "count": 14, "interval": 0.4, "delay": 4 } ] },
+    { "groups": [ { "enemy": "brute", "count": 4, "interval": 2.5 },
+                  { "enemy": "imp", "count": 6, "interval": 1.0, "delay": 3 },
+                  { "enemy": "frostling", "count": 6, "interval": 1.0, "delay": 3 } ] },
+    { "groups": [ { "enemy": "knight", "count": 8, "interval": 1.2 },
+                  { "enemy": "brute", "count": 5, "interval": 2.0, "delay": 2 },
+                  { "enemy": "runner", "count": 10, "interval": 0.6, "delay": 4 } ] }
+  ]
+}

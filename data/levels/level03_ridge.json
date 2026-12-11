@@ -1,0 +1,19 @@
+{
+  "id": "ridge",
+  "name": "Siege Ridge",
+  "author": "The Last Hand team",
+  "background": [70, 80, 100],
+  "path": [[0, 440], [240, 440], [240, 100], [480, 100], [480, 440], [720, 440], [720, 200], [960, 200]],
+  "slots": [
+    { "pos": [140, 300], "tower": "archer" },
+    { "pos": [140, 120], "tower": "frost" },
+    { "pos": [360, 170], "tower": "cannon" },
+    { "pos": [360, 380], "tower": "archer" },
+    { "pos": [600, 140], "tower": "archer" },
+    { "pos": [600, 330], "tower": "cannon" },
+    { "pos": [840, 330], "tower": "frost" },
+    { "pos": [840, 90],  "tower": "archer" }
+  ],
+  "start_lives": 8,
+  "waves": "siege"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "default",
+  "author": "The Last Hand team",
+  "waves": [
+    { "groups": [ { "enemy": "grunt", "count": 6, "interval": 1.2 } ] },
+    { "groups": [ { "enemy": "grunt", "count": 8, "interval": 1.0 },
+                  { "enemy": "runner", "count": 3, "interval": 1.5, "delay": 6 } ] },
+    { "groups": [ { "enemy": "grunt", "count": 8, "interval": 0.9 },
+                  { "enemy": "runner", "count": 6, "interval": 1.0, "delay": 4 } ] },
+    { "groups": [ { "enemy": "brute", "count": 3, "interval": 3.0 },
+                  { "enemy": "grunt", "count": 10, "interval": 0.8, "delay": 2 } ] },
+    { "groups": [ { "enemy": "brute", "count": 5, "interval": 2.5 },
+                  { "enemy": "runner", "count": 10, "interval": 0.7, "delay": 3 },
+                  { "enemy": "grunt", "count": 12, "interval": 0.6, "delay": 5 } ] }
+  ]
+}

@@ -1,0 +1,4 @@
+{ "id": "joker_overclock", "name": "Overclock", "author": "The Last Hand team", "pool": "level_end", "weight": 2,
+  "description": "All towers shoot 50% faster but deal 20% less damage.",
+  "effects": [ { "type": "buff", "target": "all", "stat": "fire_rate", "value": 1.5 },
+               { "type": "buff", "target": "all", "stat": "damage", "value": 0.8 } ] }

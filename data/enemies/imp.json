@@ -1,0 +1,6 @@
+{
+  "id": "imp", "name": "Imp", "author": "The Last Hand team",
+  "speed": 70, "hp": 14, "coins": 2, "radius": 9,
+  "resist": { "fire": 0.6, "ice": -0.3 },
+  "color": [230, 90, 30]
+}

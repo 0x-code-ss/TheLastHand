@@ -1,0 +1,13 @@
+{
+  "id": "frost",
+  "name": "Frost",
+  "author": "The Last Hand team",
+  "damage_type": "ice",
+  "color": [120, 200, 230],
+  "projectile_speed": 400,
+  "levels": [
+    { "damage": 1, "range": 100, "fire_rate": 1.0, "slow_factor": 0.4, "slow_duration": 2.0 },
+    { "damage": 2, "range": 110, "fire_rate": 1.2, "slow_factor": 0.5, "slow_duration": 2.5 },
+    { "damage": 3, "range": 120, "fire_rate": 1.4, "slow_factor": 0.6, "slow_duration": 3.0 }
+  ]
+}

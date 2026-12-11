@@ -1,0 +1,6 @@
+{
+  "id": "titan", "name": "Titan", "author": "The Last Hand team",
+  "speed": 28, "hp": 220, "armor": 3, "coins": 25, "radius": 22,
+  "resist": { "ice": 0.5 },
+  "color": [70, 30, 90]
+}

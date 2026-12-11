@@ -1,0 +1,7 @@
+{
+  "id": "default",
+  "name": "The Last Hand",
+  "author": "The Last Hand team",
+  "levels": ["meadow", "canyon", "ridge"],
+  "offer_count": 3
+}

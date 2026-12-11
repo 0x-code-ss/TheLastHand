@@ -1,0 +1,19 @@
+{
+  "_help": [
+    "Copy to data/enemies/<id>.json. Test with: ./build/the_last_hand --preview meadow",
+    "speed 10-400 (pixels per second).  hp 1-10000.  radius 4-30 (body size).  coins 0-1000 (paid on a kill).",
+    "armor 0-100: flat damage removed from every hit.",
+    "resist: damage type id -> -1..0.9.  0.5 = takes half damage, -0.3 = takes 30% more. Missing = 0.",
+    "damage dealt per hit = max(1, damage * (1 - resist) - armor)"
+  ],
+  "id": "ogre",
+  "name": "Ogre",
+  "author": "your-github-name",
+  "speed": 40,
+  "hp": 90,
+  "armor": 2,
+  "resist": { "fire": 0.3, "ice": -0.2 },
+  "coins": 6,
+  "radius": 16,
+  "color": [90, 120, 70]
+}

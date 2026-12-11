@@ -1,0 +1,14 @@
+{
+  "_help": [
+    "merge: the player picks two towers of type `target` (tower id or \"any\") with the same level; they become one tower a level higher.",
+    "Better than level_up: with probability bonus_chance (0-1) the new tower also keeps a permanent bonus,",
+    "bonus_value (0.1-5) times bonus_stat (damage | range | fire_rate)."
+  ],
+  "id": "merge_lucky",
+  "name": "Lucky Merge",
+  "author": "your-github-name",
+  "pool": "wave",
+  "weight": 1,
+  "description": "Merge two equal towers. 60% chance of +15% range on top.",
+  "effects": [ { "type": "merge", "target": "any", "bonus_chance": 0.6, "bonus_stat": "range", "bonus_value": 1.15 } ]
+}
