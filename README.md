@@ -1,79 +1,141 @@
-# The Last Hand
+# 🃏 The Last Hand
 
-A tower-defense card game written in **C++17** with **raylib**.
+**Build your towers. Play your cards. Survive the waves.**
 
-Enemies walk a fixed path. Your towers stand on fixed points along it, already placed. After every
-wave you are dealt three cards and keep one: level a tower up, merge two, change a tower's type, or
-buff your towers. After every level you pick a joker, a strong multiplier that lasts the whole run.
-Clear every level of the run to win.
+A tower-defense card game built with **C++17** and **raylib**, where every wave is a new challenge and every card can change your strategy.
 
-The game is built in the open. The repo ships a **skeleton**: data loading and validation, the
-window, the map drawing and the function signatures. **The gameplay (enemies, towers, cards, waves,
-loop, UI) is written by contributors**, one small issue at a time. All content (enemies, towers,
-cards, jokers, waves, levels) is plain JSON.
+Enemies follow a fixed path. Your towers are already placed, but how you upgrade them is up to you. After every wave, you're dealt three cards. Pick one, make your move, and prepare for what's coming next.
 
-> Status: early development. The skeleton builds and shows the map; nothing moves yet. Every
-> `TODO(<track>)` in `src/` is a piece of the game still to be written. Issues list what to
-> implement.
+- **Level up** a tower to make it stronger.
+- **Merge** two identical towers into something more powerful.
+- **Transform** a tower into a different type.
+- **Buff** your towers and reshape your strategy.
 
-## Quick start
+Survive an entire level and you'll earn a **Joker** — a powerful, run-long multiplier that can turn an ordinary defence into an unstoppable machine.
+
+Every choice matters. Every run is different.
+
+**Can you play your last hand and survive?**
+
+---
+
+## 🚧 The game is being built. Join us!
+
+The Last Hand is an open-source game built by contributors, one feature at a time.
+
+Right now, the repository contains the foundation:
+- A working project skeleton and game window.
+- Map drawing and level preview.
+- JSON data loading and validation.
+- Function signatures and `TODO` markers showing where gameplay needs to be implemented.
+
+**The fun part is still ahead.** Enemies, towers, cards, waves, game logic and UI are waiting to be built by the community.
+
+Whether you enjoy C++, game mechanics, pixel art, or UI design, there's room to contribute.
+
+## ⚡ Get started
 
 ```bash
 git clone https://github.com/opencodeiiita/TheLastHand.git the-last-hand
 cd the-last-hand
-cmake --build build
+
 cmake -B build
+cmake --build build
+
 ./build/the_last_hand
 ```
 
-Missing tools or libraries? See [INSTALLATION.md](INSTALLATION.md) (Arch, Ubuntu/Debian, macOS, Windows).
+Need help setting things up? Check [INSTALLATION.md](INSTALLATION.md) for Arch, Ubuntu/Debian, macOS and Windows instructions.
 
-## MVP
+## 🎮 How the game works
 
-- **Run:** an ordered list of levels (`data/runs`). Cards, jokers and coins carry over; lives and towers reset each level.
-- **Level:** a path and fixed tower points. Each point has a starting tower named in the level file.
-  Enemies spawn at the first point of the path and cost 1 life when they reach the end.
-- **Before each wave:** a Ready pause; press **Start** when you are set.
-- **After each wave:** pick 1 of 3 cards from the `wave` pool.
-  - _level up_: one tower gains a level (max 3)
-  - _merge_: two equal towers become one a level higher, with a chance of a permanent bonus
-  - _change tower type_: a tower becomes another type, keeping its level
-  - _buff_: multiply damage, range or fire rate for one tower type or all
-- **After each level:** pick 1 of 3 cards from the `level_end` pool (jokers: run-long multipliers, such as
-  "all towers deal +50% damage but shoot 20% slower"). You hold up to 5; a second copy of one does nothing.
-- **Coins:** each kill pays the enemy's `coins` (times any coin multiplier). Coins are only stored for
-  now; the shop is post-MVP.
-- **Damage:** every tower deals one damage type. An enemy has flat `armor` and optional `resist` per type:
-  `dealt = max(1, damage * (1 - resist) - armor)`.
-- **Lose** when lives reach 0. **Win** by clearing the last level.
+### 1. Defend the path
 
-| Key                 | Does                                           |
-| ------------------- | ---------------------------------------------- |
-| click **Start**     | begin the next wave                            |
-| `1` `2` `3` / click | pick a card, then click the towers it asks for |
-| `R`                 | restart the run                                |
-| `TAB`               | jump to the next level (testing)               |
-| `F5`                | reload sprites from disk                       |
+Each level has a path, fixed tower positions and starting towers. Enemies enter at the beginning and march towards the end.
 
-## Useful commands
+Let one through, and you lose a life.
+
+### 2. Survive the waves
+
+Before every wave, you get a Ready pause. Take a breath, check your strategy, and hit **Start** when you're prepared.
+
+### 3. Choose your card
+
+After every wave, choose one of three cards from the wave card pool.
+
+| Card type | What it does |
+| --- | --- |
+| ⬆️ Level Up | Increase one tower's level, up to level 3. |
+| 🔀 Merge | Combine two identical towers into one of a higher level, with a chance of a permanent bonus. |
+| 🔄 Transform | Change a tower's type while keeping its level. |
+| 💥 Buff | Boost damage, range or fire rate for a tower type or all towers. |
+
+### 4. Pick a Joker
+
+Clear a level and choose one of three cards from the `level_end` pool.
+
+These are **Jokers**: powerful multipliers that last for the entire run.
+
+For example:
+
+> All towers deal 50% more damage, but shoot 20% slower.
+
+You can hold up to five Jokers. Picking a duplicate does nothing, so choose wisely!
+
+### 5. Make it to the end
+
+- **Coins:** Every kill rewards coins based on the enemy's `coins` value, multiplied by any coin bonus. Coins are stored for now; the shop is planned for after the MVP.
+- **Damage:** Towers deal one damage type. Enemies have flat `armor` and optional resistance (`resist`) per damage type.
+
+  ```cpp
+  dealt = max(1, damage * (1 - resist) - armor);
+  ```
+
+- **Lose:** Your run ends when lives reach zero.
+- **Win:** Clear the final level of the run.
+
+## 🕹️ Controls
+
+| Key / Action | What it does |
+| --- | --- |
+| Click **Start** | Begin the next wave. |
+| `1`, `2`, `3` / Click | Select a card, then click the towers it asks for. |
+| `R` | Restart the run. |
+| `TAB` | Jump to the next level (testing). |
+| `F5` | Reload sprites from disk. |
+
+## 🧰 Developer tools
+
+A few useful commands for testing your work:
 
 ```bash
-./build/the_last_hand --validate                      # check every data file, no window
-./build/the_last_hand --preview meadow                # watch enemies walk a level (up/down: enemy)
-./build/the_last_hand --assets entries/sprites/<name> # try a sprite entry
-./build/the_last_hand --seed 42                       # same seed = same card draws
-ctest --test-dir build --output-on-failure            # runs --validate
+# Validate all game data without opening a window
+./build/the_last_hand --validate
+
+# Preview a level and watch enemies follow its path
+./build/the_last_hand --preview meadow
+
+# Test a sprite entry
+./build/the_last_hand --assets entries/sprites/<name>
+
+# Use a fixed seed for repeatable card draws
+./build/the_last_hand --seed 42
+
+# Run the test suite
+ctest --test-dir build --output-on-failure
 ```
 
-## What is in the repo
+## 📁 Explore the repository
 
-```bash
+Not sure where to begin? Here's the map:
+
+```text
 the-last-hand/
-├── src/                  # the game (C++)
-│   ├── game_state.hpp    # the shared state: read this first
-│   ├── *_system.hpp      # one header per track: the function signatures to implement
-│   └── *.cpp             # mostly TODO stubs, one per track: this is where the work happens
-├── data/                 # the content (JSON, one file per thing)
+├── src/                  # The game: C++ code
+│   ├── game_state.hpp    # Shared game state — start here!
+│   ├── *_system.hpp      # Function signatures for each code track
+│   └── *.cpp             # Implementation files and TODOs
+├── data/                 # Game content in JSON
 │   ├── enemies/
 │   ├── towers/
 │   ├── damage_types/
@@ -81,38 +143,75 @@ the-last-hand/
 │   ├── waves/
 │   ├── levels/
 │   └── runs/
-├── examples/             # an annotated example of every kind of JSON file: copy one, change it
-├── assets/               # sprites (enemy_<id>.png, tower_<id>.png)
-└── entries/              # sprite and UI submissions, one folder per entrant
+├── examples/             # Annotated JSON examples
+├── assets/               # Enemy and tower sprites
+└── entries/              # Sprite and UI/UX submissions
 ```
 
-## Adding content
+## 🧩 Add your own content
 
-Copy a file from `examples/` into the matching `data/` folder, change it, and run
-`./build/the_last_hand --validate`. It prints one readable line per problem. Every example starts with a
-`_help` list that gives the allowed ranges. IDs use only `a-z`, `0-9`, `_` and `-`, and must be unique.
-Put your GitHub name in `author`. No C++ is needed.
+Want to create an enemy, tower, card or level without touching C++?
 
-## Contributing
+It's easy:
 
-There are three kinds of issues, and **only maintainers create issues**. You take one by commenting on it.
-Each issue says what to implement, its type and its deadline.
+1. Copy an example from `examples/`.
+2. Put it in the matching folder under `data/`.
+3. Change its properties and add your GitHub username to `author`.
+4. Run the validator:
 
-- **Open for all:** add an enemy, add a level. No claiming; send a PR.
-- **Competitive:** sprites and UI/UX. Several entries, the best one wins.
-- **First come, first served:** everything else, mostly one issue per code track.
+   ```bash
+   ./build/the_last_hand --validate
+   ```
 
-Before you open a pull request:
+The validator prints a readable line for every problem.
 
-1. `./build/the_last_hand --validate` prints no errors and `ctest` passes.
-2. You changed only the files your issue names, and did not edit any header.
-3. UI or gameplay changes come with a screenshot or short GIF.
+A few rules:
+- Every example starts with a `_help` list explaining allowed values and ranges.
+- IDs must be unique and use only `a-z`, `0-9`, `_` and `-`.
+- Keep your JSON valid!
 
-## Resources
+**No C++ required. Just bring your ideas.**
 
-- raylib cheatsheet: <https://www.raylib.com/cheatsheet/cheatsheet.html>, plus raylib's own examples.
-- Where to start in the code: `src/enemy.cpp` is the smallest piece, and `--preview` shows your work at once.
+## 🤝 How to contribute
 
-## Licence
+We keep contributions organised through maintainer-created issues. Find an issue that interests you, comment on it, and get started!
 
-[To be chosen by the maintainers.]
+There are three types of contributions:
+
+**🌱 Open for all**
+
+Create enemies, levels and other content. No claiming needed — just send a PR!
+
+**🏆 Competitive**
+
+Sprites and UI/UX designs. Submit your entry and compete with other contributors. The best entry gets selected.
+
+**⚡ First come, first served**
+
+Most code tasks belong here. Comment on an issue to claim it before someone else does.
+
+### Before submitting a PR
+
+Make sure that:
+
+1. `./build/the_last_hand --validate` reports no errors.
+2. `ctest --test-dir build --output-on-failure` passes.
+3. You only modify the files listed in your issue. **Do not edit headers.**
+4. UI and gameplay changes include a screenshot or short GIF.
+
+Small, focused PRs are easier to review and merge. Don't hesitate to ask maintainers if you're stuck!
+
+## 📚 Resources
+
+- [raylib cheatsheet](https://www.raylib.com/cheatsheet/cheatsheet.html)
+- [raylib examples](https://www.raylib.com/examples.html)
+- **New to the codebase?** Start with `src/enemy.cpp`.
+- **Want to see something happen?** Run `--preview meadow` and watch your changes in action.
+
+---
+
+<p align="center">
+  <strong>Made with C++, raylib, and a whole lot of cards. 🃏</strong>
+  <br/>
+  <em>One more wave. One more choice. One last hand.</em>
+</p>
