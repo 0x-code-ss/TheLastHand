@@ -12,17 +12,6 @@ Thanks for your interest in contributing! This project is open source, built wit
 
 A maintainer will review your PR as soon as they can. We may ask for changes. This is a normal part of the process and not a rejection. Please be patient, since this is a volunteer project.
 
-## Reporting bugs
-
-Report bugs by creating a post in our [Discord forum](https://discord.gg/MmdygDwVG) with the **Help needed** tag. Include:
-
-- What you expected versus what happened
-- Steps to reproduce, ideally a minimal example
-- Project version or commit, raylib version, compiler, and OS
-- Logs, error output, or screenshots
-
-Use a short, specific title, such as `Crash when loading a texture on Windows` and appropriate tag. Search the forum first to see if someone has already reported the bug.
-
 ## PR Template
 
 `Issue: #<issue-number>`
