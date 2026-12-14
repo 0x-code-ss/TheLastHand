@@ -1,5 +1,34 @@
 #include "tower_system.hpp"
 
+#include <algorithm>
+#include <random>
+
+namespace {
+const Tower* TowerAt(const GameState& state, int slot) {
+    if (slot < 0 || slot >= static_cast<int>(state.slots.size())) return nullptr;
+    const auto& tower = state.slots[slot].tower;
+    return tower && tower->def ? &*tower : nullptr;
+}
+
+// Both the selection check and the merge must agree on the resulting tower.
+const TowerDef* MergeResult(const GameState& state, int slotA, int slotB) {
+    if (slotA == slotB) return nullptr;
+    const Tower* a = TowerAt(state, slotA);
+    const Tower* b = TowerAt(state, slotB);
+    if (!a || !b || a->level != b->level || a->level >= kTowerLevels) return nullptr;
+
+    const auto& first = a->def->id;
+    const auto& second = b->def->id;
+    if (first == second) return a->def;
+
+    // Fusion is available only when the run supplies the result definition.
+    if ((first == "frost" && second == "archer") ||
+        (first == "archer" && second == "frost")) {
+        return state.data.FindTower("frost_archer");
+    }
+    return nullptr;
+}
+}  // namespace
 
 TowerStats EffectiveStats(const GameState& state, const Tower& tower) {
     const TowerLevelStats& base = tower.def->levels[tower.level - 1];
@@ -20,27 +49,51 @@ TowerStats EffectiveStats(const GameState& state, const Tower& tower) {
 }
 
 bool LevelUpTower(GameState& state, int slot) {
-    (void)state; (void)slot;
-    // TODO(tower): see tower_system.hpp.
-    return false;
+    const Tower* tower = TowerAt(state, slot);
+    if (!tower || tower->level >= kTowerLevels) return false;
+    ++state.slots[slot].tower->level;
+    return true;
 }
 
 bool CanMerge(const GameState& state, int slotA, int slotB) {
-    (void)state; (void)slotA; (void)slotB;
-    // TODO(tower): see tower_system.hpp.
-    return false;
+    return MergeResult(state, slotA, slotB) != nullptr;
 }
 
 bool MergeTowers(GameState& state, int slotA, int slotB, const Effect& merge) {
-    (void)state; (void)slotA; (void)slotB; (void)merge;
-    // TODO(tower): see tower_system.hpp.
-    return false;
+    const TowerDef* result = MergeResult(state, slotA, slotB);
+    if (!result) return false;
+
+    Tower& a = *state.slots[slotA].tower;
+    if (a.def != result) {
+        a.def = result;
+        a.cooldown = 0.0f;
+    }
+    ++a.level;
+    state.slots[slotB].tower.reset();
+
+    if (std::bernoulli_distribution(merge.bonusChance)(state.rng)) {
+        auto boost = [&](float& stat) {
+            stat = std::min(stat * merge.bonusValue, kMaxMergeBonus);
+        };
+        switch (merge.bonusStat) {
+            case BuffStat::Damage:   boost(a.bonus.damage);   break;
+            case BuffStat::Range:    boost(a.bonus.range);    break;
+            case BuffStat::FireRate: boost(a.bonus.fireRate); break;
+        }
+    }
+    return true;
 }
 
 bool ChangeTowerType(GameState& state, int slot, const std::string& towerId) {
-    (void)state; (void)slot; (void)towerId;
-    // TODO(tower): see tower_system.hpp.
-    return false;
+    const Tower* current = TowerAt(state, slot);
+    if (!current || current->def->id == towerId) return false;
+    const TowerDef* next = state.data.FindTower(towerId);
+    if (!next) return false;
+
+    Tower& tower = *state.slots[slot].tower;
+    tower.def = next;
+    tower.cooldown = 0.0f;
+    return true;
 }
 
 void UpdateTowers(GameState& state, float dt) {
