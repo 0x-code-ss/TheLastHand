@@ -1,4 +1,6 @@
 #include "enemy.hpp"
+#include <algorithm>
+#include <cmath>
 
 // ENEMY TRACK. Milestone 0 gives you the constructor and Draw. Everything else is yours.
 // Try it with:  ./build/the_last_hand --preview meadow   (the enemy should walk the path)
@@ -6,11 +8,65 @@
 Enemy::Enemy(const EnemyDef& def, const Path& path)
     : def_(&def), path_(&path), pos_(path.Points().front()), hp_(static_cast<float>(def.hp)) {}
 
+
 void Enemy::Update(float dt) {
-    (void)dt;
-    // TODO(enemy): walk along path_->Points(): move towards points[nextPoint_] at
-    // def_->speed * (1 - slowFactor_) pixels per second, add to travelled_, and
-    // set reachedEnd_ after the last point. Let a slow wear off over time.
+    if (reachedEnd_ || dt <= 0.0f) {
+        return;
+    }
+
+    const auto& points = path_->Points();
+
+    if (nextPoint_ >= points.size()) {
+        reachedEnd_ = true;
+        return;
+    }
+
+    float distanceToWalk =
+        def_->speed * (1.0f - slowFactor_) * dt;
+
+    slowTimeLeft_ -= dt;
+
+    if (slowTimeLeft_ <= 0.0f) {
+        slowTimeLeft_ = 0.0f;
+        slowFactor_ = 0.0f;
+    }
+
+    distanceToWalk = std::max(0.0f, distanceToWalk);
+
+
+    while (distanceToWalk > 0.0f && nextPoint_ < points.size()) {
+        Vector2 target = points[nextPoint_];
+
+        float dx = target.x - pos_.x;
+        float dy = target.y - pos_.y;
+
+        float distance = std::sqrt(dx * dx + dy * dy);
+
+        if (distance <= 0.000001f) {
+            pos_ = target;
+            nextPoint_++;
+            continue;
+        }
+
+        float step = std::min(distanceToWalk, distance);
+
+
+        pos_.x += (dx / distance) * step;
+        pos_.y += (dy / distance) * step;
+
+        travelled_ += step;
+        distanceToWalk -= step;
+
+        if (step >= distance) {
+            pos_ = target;
+            nextPoint_++;
+
+            if (nextPoint_ >= points.size()) {
+                reachedEnd_ = true;
+                return;
+            }
+        }
+    }
 }
 
 void Enemy::TakeDamage(float amount, const std::string& damageType) {
