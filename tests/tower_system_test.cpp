@@ -1,5 +1,6 @@
 #include "tower_system.hpp"
 
+#include <initializer_list>
 #include <iostream>
 #include <random>
 #include <stdexcept>
@@ -10,15 +11,16 @@ void Check(bool passed, const char* name) {
     std::cout << "[PASS] " << name << '\n';
 }
 
-GameData TestData(bool withFusion) {
+GameData TestData(std::initializer_list<const char*> hybrids = {}) {
     GameData data;
-    for (const char* id : {"archer", "frost", "cannon", "frost_archer"}) {
-        if (!withFusion && std::string(id) == "frost_archer") continue;
+    auto addTower = [&](const char* id) {
         TowerDef tower;
         tower.id = id;
         tower.levels.resize(kTowerLevels);
         data.towers.push_back(tower);
-    }
+    };
+    for (const char* id : {"archer", "frost", "cannon"}) addTower(id);
+    for (const char* id : hybrids) addTower(id);
 
     LevelDef level;
     level.id = "test";
@@ -118,7 +120,7 @@ void TestBonuses(const GameData& data, const RunDef& run, Effect merge) {
 }
 
 void TestFusion(const RunDef& run, const Effect& merge) {
-    const GameData data = TestData(true);
+    const GameData data = TestData({"frost_archer", "cannon_frost"});
     for (int a : {0, 2}) {
         GameState state(data, run, 42);
         const int b = a == 0 ? 2 : 0;
@@ -130,6 +132,16 @@ void TestFusion(const RunDef& run, const Effect& merge) {
               first.bonus.damage == 1.875f && first.cooldown == 0.0f && !state.slots[b].tower,
               a == 0 ? "Archer + Frost creates Frost Archer" : "Frost + Archer creates Frost Archer");
     }
+    GameState other(data, run, 42);
+    Check(CanMerge(other, 2, 3) && CanMerge(other, 3, 2) &&
+          MergeTowers(other, 2, 3, merge) && !other.slots[3].tower &&
+          other.slots[2].tower->def == data.FindTower("cannon_frost"),
+          "A second registered pair works without special rules");
+    const GameData ambiguous = TestData({"cannon_archer", "archer_cannon"});
+    GameState conflict(ambiguous, run, 42);
+    Check(!CanMerge(conflict, 0, 3) && !CanMerge(conflict, 3, 0) &&
+          !MergeTowers(conflict, 0, 3, merge) && conflict.slots[0].tower && conflict.slots[3].tower,
+          "Conflicting result types leave both towers in place");
     GameState state(data, run, 42);
     state.slots[0].tower->level = 2;
     Check(!CanMerge(state, 0, 2) && !MergeTowers(state, 0, 2, merge), "Fusion requires equal levels");
@@ -141,7 +153,7 @@ void TestFusion(const RunDef& run, const Effect& merge) {
 int main() {
     RunDef run;
     run.levels = {"test"};
-    const GameData data = TestData(false);
+    const GameData data = TestData();
     Effect merge;
     merge.type = EffectType::Merge;
     merge.bonusChance = 1.0f;

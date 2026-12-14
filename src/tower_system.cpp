@@ -21,12 +21,12 @@ const TowerDef* MergeResult(const GameState& state, int slotA, int slotB) {
     const auto& second = b->def->id;
     if (first == second) return a->def;
 
-    // Fusion is available only when the run supplies the result definition.
-    if ((first == "frost" && second == "archer") ||
-        (first == "archer" && second == "frost")) {
-        return state.data.FindTower("frost_archer");
-    }
-    return nullptr;
+    // A hybrid is registered as <type>_<type> in either order. If both
+    // names exist, selecting a different slot first must not decide the result.
+    const auto* forward = state.data.FindTower(first + "_" + second);
+    const auto* reverse = state.data.FindTower(second + "_" + first);
+    if (forward && reverse) return nullptr;
+    return forward ? forward : reverse;
 }
 }  // namespace
 
@@ -64,11 +64,8 @@ bool MergeTowers(GameState& state, int slotA, int slotB, const Effect& merge) {
     if (!result) return false;
 
     Tower& a = *state.slots[slotA].tower;
-    if (a.def != result) {
-        a.def = result;
-        a.cooldown = 0.0f;
-    }
-    ++a.level;
+    if (a.def != result && !ChangeTowerType(state, slotA, result->id)) return false;
+    if (!LevelUpTower(state, slotA)) return false;
     state.slots[slotB].tower.reset();
 
     if (std::bernoulli_distribution(merge.bonusChance)(state.rng)) {
