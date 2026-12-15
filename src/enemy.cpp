@@ -1,4 +1,6 @@
 #include "enemy.hpp"
+#include <algorithm>
+#include <cmath>
 
 #include <algorithm>
 #include <cmath>
@@ -6,6 +8,7 @@
 Enemy::Enemy(const EnemyDef& def, const Path& path)
     : def_(&def), path_(&path), pos_(path.Points().front()),
       hp_(static_cast<float>(def.hp)) {}
+
 
 void Enemy::Update(float dt) {
     if (reachedEnd_ || dt <= 0.0f) return;
