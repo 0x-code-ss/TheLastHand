@@ -12,6 +12,10 @@ Thanks for your interest in contributing! This project is open source, built wit
 
 A maintainer will review your PR as soon as they can. We may ask for changes. This is a normal part of the process and not a rejection. Please be patient, since this is a volunteer project.
 
+## AI Disclosure
+
+Disclose in the PR any AI used. Excessive AI use is not permitted.
+
 ## PR Template
 
 `Issue: #<issue-number>`
