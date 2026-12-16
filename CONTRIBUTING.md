@@ -10,11 +10,7 @@ Thanks for your interest in contributing! This project is open source, built wit
 
 ## Review process
 
-A maintainer will review your PR as soon as they can. We may ask for changes. This is a normal part of the process and not a rejection. Please be patient, since this is a volunteer project.
-
-## AI Disclosure
-
-Disclose in the PR any AI used. Excessive AI use is not permitted.
+A maintainer will review your PR as soon as they can. We may ask for changes. This is a normal part of the process and not a rejection. Please be patient, since this is a volunteer project. Check the [AI-POLICY.md](https://github.com/opencodeiiita/TheLastHand/edit/main/AI-POLICY.md) for more information on how we handle AI made contributions.
 
 ## PR Template
 

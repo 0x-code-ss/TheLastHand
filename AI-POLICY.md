@@ -1,4 +1,4 @@
-# AI Policy –  The Last Hand(OpenCode '26)
+# AI Policy – The Last Hand(OpenCode '26)
 
 **You may use AI. You must understand what it wrote.**
 
