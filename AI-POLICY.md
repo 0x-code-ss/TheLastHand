@@ -1,4 +1,4 @@
-# AI Policy – TARTARUS (OpenCode '26)
+# AI Policy –  The Last Hand(OpenCode '26)
 
 **You may use AI. You must understand what it wrote.**
 
@@ -47,3 +47,5 @@ Typical questions: _Why did you do it this way? What happens if the file is empt
 3. **Bots, AI agents or repeated misuse:** reported to the organisers for a ban, as the OpenCode rulebook allows.
 
 You may appeal once to the OpenCode organisers.
+
+Credit to [TARTARUS](https://github.com/opencodeiiita/Tartarus) for the AI policy docs.
