@@ -1,10 +1,22 @@
 #include "card_system.hpp"
 #include "tower_system.hpp"
 
-#include <random>
+#include <cstdint>
 #include <vector>
 
 namespace {
+
+// Cross-compiler deterministic uniform integer in [0, bound - 1] using
+// std::mt19937 directly (whose 32-bit sequence is standardized across compilers).
+int RandomInt(std::mt19937 &rng, int bound) {
+  const uint64_t range = static_cast<uint64_t>(bound);
+  const uint64_t limit = (uint64_t{1} << 32) - ((uint64_t{1} << 32) % range);
+  uint64_t value = rng();
+  while (value >= limit) {
+    value = rng();
+  }
+  return static_cast<int>(value % range);
+}
 
 bool IsEffectUsable(const GameState &state, const Effect &effect) {
   switch (effect.type) {
@@ -14,7 +26,8 @@ bool IsEffectUsable(const GameState &state, const Effect &effect) {
     case EffectType::Buff:
       for (const Slot &slot : state.slots) {
         if (!slot.tower || !slot.tower->def) continue;
-        if (effect.target == "all" || slot.tower->def->id == effect.target) {
+        if (effect.target == "all" || effect.target == "any" ||
+            slot.tower->def->id == effect.target) {
           return true;
         }
       }
@@ -46,7 +59,6 @@ bool IsEffectUsable(const GameState &state, const Effect &effect) {
     }
 
     case EffectType::ChangeTower:
-      if (state.data.FindTower(effect.to) == nullptr) return false;
       for (const Slot &slot : state.slots) {
         if (!slot.tower || !slot.tower->def) continue;
         const std::string &id = slot.tower->def->id;
@@ -92,8 +104,7 @@ void OfferCards(GameState &state, const std::string &pool, int count) {
     }
     if (totalWeight <= 0) break;
 
-    std::uniform_int_distribution<int> dist(0, totalWeight - 1);
-    int roll = dist(state.rng);
+    int roll = RandomInt(state.rng, totalWeight);
 
     size_t picked = 0;
     for (size_t i = 0; i < candidates.size(); ++i) {
