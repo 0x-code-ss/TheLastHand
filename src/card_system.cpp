@@ -18,6 +18,10 @@ int RandomInt(std::mt19937 &rng, int bound) {
   return static_cast<int>(value % range);
 }
 
+bool MatchesTarget(const std::string &target, const std::string &towerId) {
+  return target == "all" || target == "any" || towerId == target;
+}
+
 bool IsEffectUsable(const GameState &state, const Effect &effect) {
   switch (effect.type) {
     case EffectType::CoinMult:
@@ -26,8 +30,7 @@ bool IsEffectUsable(const GameState &state, const Effect &effect) {
     case EffectType::Buff:
       for (const Slot &slot : state.slots) {
         if (!slot.tower || !slot.tower->def) continue;
-        if (effect.target == "all" || effect.target == "any" ||
-            slot.tower->def->id == effect.target) {
+        if (MatchesTarget(effect.target, slot.tower->def->id)) {
           return true;
         }
       }
@@ -36,7 +39,7 @@ bool IsEffectUsable(const GameState &state, const Effect &effect) {
     case EffectType::LevelUp:
       for (const Slot &slot : state.slots) {
         if (!slot.tower || !slot.tower->def) continue;
-        if ((effect.target == "any" || slot.tower->def->id == effect.target) &&
+        if (MatchesTarget(effect.target, slot.tower->def->id) &&
             slot.tower->level < kTowerLevels) {
           return true;
         }
@@ -48,9 +51,8 @@ bool IsEffectUsable(const GameState &state, const Effect &effect) {
       for (int i = 0; i < numSlots; ++i) {
         for (int j = i + 1; j < numSlots; ++j) {
           if (!CanMerge(state, i, j)) continue;
-          if (effect.target == "any" ||
-              state.slots[i].tower->def->id == effect.target ||
-              state.slots[j].tower->def->id == effect.target) {
+          if (MatchesTarget(effect.target, state.slots[i].tower->def->id) ||
+              MatchesTarget(effect.target, state.slots[j].tower->def->id)) {
             return true;
           }
         }
@@ -62,8 +64,7 @@ bool IsEffectUsable(const GameState &state, const Effect &effect) {
       for (const Slot &slot : state.slots) {
         if (!slot.tower || !slot.tower->def) continue;
         const std::string &id = slot.tower->def->id;
-        if ((effect.target == "any" || id == effect.target) &&
-            id != effect.to) {
+        if (MatchesTarget(effect.target, id) && id != effect.to) {
           return true;
         }
       }
