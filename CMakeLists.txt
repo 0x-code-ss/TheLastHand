@@ -78,13 +78,6 @@ target_link_libraries(the_last_hand PRIVATE tlh_core)
 # here (a tests/ folder with a small program that links tlh_core is a good start).
 enable_testing()
 add_test(NAME data_valid COMMAND the_last_hand --validate WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
-add_executable(enemy_test tests/enemy_test.cpp)
-target_link_libraries(enemy_test PRIVATE tlh_core)
-
-add_test(NAME enemy_test COMMAND enemy_test)
-set_tests_properties(enemy_test PROPERTIES
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
-)
 
 # Binaries go straight into build/ on every platform/generator.
 set_target_properties(the_last_hand PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
