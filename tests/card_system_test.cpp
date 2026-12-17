@@ -122,10 +122,56 @@ void TestJokersWhenFull() {
   assert(sawHeldCopy);
 }
 
+void TestHybridMergeUsable() {
+  GameData data = LoadValidData();
+  const RunDef *run = data.FindRun("default");
+  assert(run != nullptr);
+
+  // Register a hybrid tower (frost_archer) so frost + archer can merge via CanMerge.
+  if (data.FindTower("frost_archer") == nullptr) {
+    TowerDef hybrid = *data.FindTower("archer");
+    hybrid.id = "frost_archer";
+    hybrid.name = "Frost Archer";
+    data.towers.push_back(hybrid);
+  }
+
+  const TowerDef *frost = data.FindTower("frost");
+  const TowerDef *archer = data.FindTower("archer");
+  assert(frost != nullptr && archer != nullptr);
+
+  GameState state(data, *run, 77);
+  for (Slot &slot : state.slots) {
+    slot.tower.reset();
+  }
+  assert(state.slots.size() >= 2);
+
+  Tower t1;
+  t1.def = frost;
+  t1.level = 1;
+  state.slots[0].tower = t1;
+
+  Tower t2;
+  t2.def = archer;
+  t2.level = 1;
+  state.slots[1].tower = t2;
+
+  bool sawMerge = false;
+  for (int i = 0; i < 200; ++i) {
+    OfferCards(state, kPoolWave, 3);
+    for (const std::string &id : state.offered) {
+      if (id == "merge_basic" || id == "merge_lucky") {
+        sawMerge = true;
+      }
+    }
+  }
+  assert(sawMerge);
+}
+
 int main() {
   TestSameSeedSameOffer();
   TestThousandDraws();
   TestJokersWhenFull();
+  TestHybridMergeUsable();
   std::cout << "card_system_test: all checks passed\n";
   return 0;
 }

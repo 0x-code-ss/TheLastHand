@@ -1,4 +1,5 @@
 #include "card_system.hpp"
+#include "tower_system.hpp"
 
 #include <random>
 #include <vector>
@@ -29,22 +30,20 @@ bool IsEffectUsable(const GameState &state, const Effect &effect) {
       }
       return false;
 
-    case EffectType::Merge:
-      for (size_t i = 0; i < state.slots.size(); ++i) {
-        if (!state.slots[i].tower || !state.slots[i].tower->def) continue;
-        const Tower &a = *state.slots[i].tower;
-        if (a.level >= kTowerLevels) continue;
-        if (effect.target != "any" && a.def->id != effect.target) continue;
-
-        for (size_t j = i + 1; j < state.slots.size(); ++j) {
-          if (!state.slots[j].tower || !state.slots[j].tower->def) continue;
-          const Tower &b = *state.slots[j].tower;
-          if (b.def->id == a.def->id && b.level == a.level) {
+    case EffectType::Merge: {
+      const int numSlots = static_cast<int>(state.slots.size());
+      for (int i = 0; i < numSlots; ++i) {
+        for (int j = i + 1; j < numSlots; ++j) {
+          if (!CanMerge(state, i, j)) continue;
+          if (effect.target == "any" ||
+              state.slots[i].tower->def->id == effect.target ||
+              state.slots[j].tower->def->id == effect.target) {
             return true;
           }
         }
       }
       return false;
+    }
 
     case EffectType::ChangeTower:
       if (state.data.FindTower(effect.to) == nullptr) return false;
