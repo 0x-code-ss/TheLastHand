@@ -1,12 +1,8 @@
-\# Aditya Dhaked
 
+**Name**: Aditya Dhaked
 
+**Roll Number**: 25BCS014
 
-\- \*\*GitHub:\*\* \[dhkd-aditya](https://github.com/dhkd-aditya)
+**Favorite Book/Anime/Series/Game**: Attack on Titan, Demon Slayer
 
-\- \*\*Roll Number:\*\* 25BCS014
-
-\- \*\*College:\*\* IIITDM Jabalpur
-
-\- \*\*Favorite Anime:\*\* Attack on Titan, Demon Slayer
 
